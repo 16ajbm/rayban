@@ -37,22 +37,36 @@ class Matrix {
     bool operator!=(const Matrix& rhs) const { return !(*this == rhs); }
 
     Matrix<T> operator*(const Matrix& rhs) const {
-        Dimension n = this->n;
+        using MatrixDataType = T;
+
+        const Matrix<T>& lhs = *this;
+
+        if (lhs.m != rhs.n) {
+            throw std::invalid_argument(
+                "RHS must have equal number of rows to LHS columns");
+        }
+
+        Dimension n = lhs.n;
         Dimension m = rhs.m;
-        Matrix<T> M(n, m);
 
-        MatrixData matrix_data;
-        matrix_data.reserve(m * n);
+        MatrixData matrix_data(m * n);
 
-        for (int row = 0; row < n; row++) {
-            for (int col = 0; col < m; col++) {
-                // For arbitrary nxm
-                matrix_data[index(row,col)] = this(row, )
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                MatrixDataType element_product_sum = lhs(i, 0) * rhs(0, j);
+
+                for (int k = 1; k < this->m; k++) {
+                    element_product_sum += lhs(i, k) * rhs(k, j);
+                }
+
+                matrix_data[index(i, j)] = element_product_sum;
             }
         }
+
+        return Matrix(m, n, matrix_data);
     }
 
-      const T& operator()(size_t row, size_t col) const {
+    const T& operator()(size_t row, size_t col) const {
         if (is_out_of_bounds(row, col)) {
             throw std::invalid_argument("index out of range");
         }
@@ -65,7 +79,6 @@ class Matrix {
         }
         return data[index(row, col)];
     }
-
 
     static DimensionPair dimensions(NestedList rows) {
         if (rows.size() == 0) {
@@ -105,7 +118,6 @@ class Matrix {
         return Matrix(dimension_pair.first, dimension_pair.second,
                       flattened_data);
     };
-
 
     bool is_out_of_bounds(size_t row, size_t col) const {
         return ((row >= n) || (col >= m));

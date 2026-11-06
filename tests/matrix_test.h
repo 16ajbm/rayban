@@ -72,18 +72,17 @@ BOOST_AUTO_TEST_CASE(Multiply4x4MatricesCase) {
                                    {5.0, 4.0, 3.0, 2.0}});
 
     auto matrix_b = Matrix<float>({{-2.0, 1.0, 2.0, 3.0},
-                                   {3.0, 3.0, 1.0, -1.0},
+                                   {3.0, 2.0, 1.0, -1.0},
                                    {4.0, 3.0, 6.0, 5.0},
                                    {1.0, 2.0, 7.0, 8.0}});
 
-    auto result = Matrix<float>({{20, 22, 50, 48},
-                                 {44, 54, 114, 108},
-                                 {40, 58, 110, 102},
-                                 {16, 26, 46, 42}});
+    auto result = Matrix<float>({{20.0, 22.0, 50.0, 48.0},
+                                 {44.0, 54.0, 114.0, 108.0},
+                                 {40.0, 58.0, 110.0, 102.0},
+                                 {16.0, 26.0, 46.0, 42.0}});
 
-    auto product = matrix_a * matrix_b;
-
-    BOOST_CHECK(product == result);
+        auto actual = matrix_a * matrix_b;
+    BOOST_CHECK( matrix_a * matrix_b == result);
 }
 
 BOOST_AUTO_TEST_SUITE_END()
