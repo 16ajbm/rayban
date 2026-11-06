@@ -15,13 +15,13 @@ class Matrix {
     using MatrixData = std::vector<T>;
 
    public:
-    Dimension n;
     Dimension m;
+    Dimension n;
     MatrixData data;
 
-    Matrix<T>(Dimension n, Dimension m, MatrixData data)
-        : n(n), m(m), data(data) {
-        if ((n == 0) || (m == 0)) {
+    Matrix<T>(Dimension m, Dimension n, MatrixData data)
+        : m(m), n(n), data(data) {
+        if ((m == 0) || (n == 0)) {
             throw std::invalid_argument("dimension of size zero");
         }
     }
@@ -30,8 +30,8 @@ class Matrix {
 
     bool operator==(const Matrix& rhs) const {
         // Equal if A(i,j)==B(i,j) ∀i,j when n & m are the same
-        return (this->data == rhs.data) && (this->n == rhs.n) &&
-               (this->m == rhs.m);
+        return (this->data == rhs.data) && (this->m == rhs.m) &&
+               (this->n == rhs.n);
     }
 
     bool operator!=(const Matrix& rhs) const { return !(*this == rhs); }
@@ -41,18 +41,18 @@ class Matrix {
 
         const Matrix<T>& lhs = *this;
 
-        if (lhs.m != rhs.n) {
+        if (lhs.n != rhs.m) {
             throw std::invalid_argument(
                 "RHS must have equal number of rows to LHS columns");
         }
 
-        Dimension n = lhs.n;
-        Dimension m = rhs.m;
+        Dimension m = lhs.m;
+        Dimension n = rhs.n;
 
         MatrixData matrix_data(m * n);
 
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
                 MatrixDataType element_product_sum = lhs(i, 0) * rhs(0, j);
 
                 for (int k = 1; k < this->m; k++) {

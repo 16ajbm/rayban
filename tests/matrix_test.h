@@ -81,8 +81,8 @@ BOOST_AUTO_TEST_CASE(Multiply4x4MatricesCase) {
                                  {40.0, 58.0, 110.0, 102.0},
                                  {16.0, 26.0, 46.0, 42.0}});
 
-        auto actual = matrix_a * matrix_b;
-    BOOST_CHECK( matrix_a * matrix_b == result);
+    auto actual = matrix_a * matrix_b;
+    BOOST_CHECK(matrix_a * matrix_b == result);
 }
 
 BOOST_AUTO_TEST_SUITE_END()
