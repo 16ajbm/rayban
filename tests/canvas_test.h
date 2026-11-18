@@ -11,7 +11,7 @@ BOOST_AUTO_TEST_CASE(CanvasInitializationTestCase) {
     int width = 10;
     int height = 20;
 
-    Canvas canvas(width, height);
+    Canvas<> canvas(width, height);
 
     BOOST_CHECK_EQUAL(canvas.width, width);
     BOOST_CHECK_EQUAL(canvas.height, height);
@@ -19,15 +19,15 @@ BOOST_AUTO_TEST_CASE(CanvasInitializationTestCase) {
     for (int x = 0; x < width; ++x) {
         for (int y = 0; y < height; ++y) {
             BOOST_CHECK_EQUAL(canvas.pixel_at(x, y),
-                              Tuple::Colour(0.0f, 0.0f, 0.0f));
+                              Tuple<>::Colour(0.0f, 0.0f, 0.0f));
         }
     }
 }
 
 BOOST_AUTO_TEST_CASE(CanvasWritePixelTestCase) {
-    Canvas c(10, 20);
+    Canvas<> c(10, 20);
 
-    Tuple red = Tuple::Colour(1.0f, 0.0f, 0.0f);
+    Tuple<> red = Tuple<>::Colour(1.0f, 0.0f, 0.0f);
 
     c.write_pixel(2, 3, red);
 
@@ -38,7 +38,7 @@ BOOST_AUTO_TEST_CASE(CanvasPPMHeaderCase) {
     int width = 5;
     int height = 3;
 
-    Canvas c(width, height);
+    Canvas<> c(width, height);
     std::string ppm = c.canvas_to_ppm();
 
     std::string pattern;
@@ -57,11 +57,11 @@ BOOST_AUTO_TEST_CASE(CanvasPPMPixelDataCase) {
     int width = 5;
     int height = 3;
 
-    Canvas c(width, height);
+    Canvas<> c(width, height);
 
-    Tuple c1 = Tuple::Colour(1.5f, 0.0f, 0.0f);
-    Tuple c2 = Tuple::Colour(0.0f, 0.5f, 0.0f);
-    Tuple c3 = Tuple::Colour(-0.5f, 0.0f, 1.0f);
+    Tuple<> c1 = Tuple<>::Colour(1.5f, 0.0f, 0.0f);
+    Tuple<> c2 = Tuple<>::Colour(0.0f, 0.5f, 0.0f);
+    Tuple<> c3 = Tuple<>::Colour(-0.5f, 0.0f, 1.0f);
 
     c.write_pixel(0, 0, c1);
     c.write_pixel(2, 1, c2);
@@ -85,9 +85,9 @@ BOOST_AUTO_TEST_CASE(CanvasPPMLineLengthCase) {
     int width = 10;
     int height = 2;
 
-    Tuple colour = Tuple::Colour(1.0f, 0.8f, 0.6f);
+    Tuple<> colour = Tuple<>::Colour(1.0f, 0.8f, 0.6f);
 
-    Canvas c(width, height, colour);
+    Canvas<> c(width, height, colour);
 
     std::string ppm = c.canvas_to_ppm();
 
@@ -105,7 +105,7 @@ BOOST_AUTO_TEST_CASE(CanvasPPMLineLengthCase) {
 }
 
 BOOST_AUTO_TEST_CASE(CanvasPPMEndsWithNewlineCase) {
-    Canvas c(5, 3);
+    Canvas<> c(5, 3);
 
     std::string ppm = c.canvas_to_ppm();
 

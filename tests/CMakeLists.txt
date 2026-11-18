@@ -15,3 +15,4 @@ target_include_directories(${TEST_EXECUTABLE} PRIVATE
 add_test(NAME TupleTests COMMAND ${TEST_EXECUTABLE} --run_test=TupleTests)
 add_test(NAME CanvasTests COMMAND ${TEST_EXECUTABLE} --run_test=CanvasTests)
 add_test(NAME MatrixTests COMMAND ${TEST_EXECUTABLE} --run_test=MatrixTests)
+add_test(NAME OperationsTests COMMAND ${TEST_EXECUTABLE} --run_test=OperationsTests)

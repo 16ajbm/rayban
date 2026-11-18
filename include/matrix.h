@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <vector>
 
-template <typename T>
+template <typename T = float>
 
 class Matrix {
     using Row = std::initializer_list<T>;

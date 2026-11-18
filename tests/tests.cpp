@@ -4,4 +4,5 @@
 
 #include "canvas_test.h"
 #include "matrix_test.h"
+#include "operations_test.h"
 #include "tuple_test.h"
