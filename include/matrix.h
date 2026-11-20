@@ -15,18 +15,31 @@ class Matrix {
     using MatrixData = std::vector<T>;
 
    public:
-    Dimension m;
     Dimension n;
+    Dimension m;
     MatrixData data;
 
-    Matrix<T>(Dimension m, Dimension n, MatrixData data)
-        : m(m), n(n), data(data) {
-        if ((m == 0) || (n == 0)) {
+    Matrix<T>(Dimension n, Dimension m, MatrixData data)
+        : n(n), m(m), data(data) {
+        if ((n == 0) || (m == 0)) {
             throw std::invalid_argument("dimension of size zero");
         }
     }
 
-    Matrix<T>(NestedList rows) : Matrix(from_nested_list(rows)) {}
+    Matrix<T>(NestedList rows)
+        : n(rows.size()), m(rows.size() == 0 ? 0 : rows.begin()->size()) {
+        if (n == 0 || m == 0) {
+            throw std::invalid_argument("dimension of size zero");
+        }
+
+        data.reserve(n * m);
+        for (Row row : rows) {
+            if (row.size() != m) {
+                throw std::invalid_argument("inconsistent column size");
+            }
+            data.insert(data.end(), row.begin(), row.end());
+        }
+    };
 
     bool operator==(const Matrix& rhs) const {
         // Equal if A(i,j)==B(i,j) ∀i,j when n & m are the same
@@ -41,29 +54,29 @@ class Matrix {
 
         const Matrix<T>& lhs = *this;
 
-        if (lhs.n != rhs.m) {
+        if (lhs.m != rhs.n) {
             throw std::invalid_argument(
                 "RHS must have equal number of rows to LHS columns");
         }
 
-        Dimension m = lhs.m;
-        Dimension n = rhs.n;
+        Dimension n = lhs.n;
+        Dimension m = rhs.m;
 
         MatrixData matrix_data(m * n);
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
+        for (Dimension i = 0; i < n; i++) {
+            for (Dimension j = 0; j < m; j++) {
                 MatrixDataType element_product_sum = lhs(i, 0) * rhs(0, j);
 
-                for (int k = 1; k < this->m; k++) {
+                for (Dimension k = 1; k < lhs.m; k++) {
                     element_product_sum += lhs(i, k) * rhs(k, j);
                 }
 
-                matrix_data[index(i, j)] = element_product_sum;
+                matrix_data[i * m + j] = element_product_sum;
             }
         }
 
-        return Matrix(m, n, matrix_data);
+        return Matrix(n, m, matrix_data);
     }
 
     const T& operator()(size_t row, size_t col) const {
@@ -79,45 +92,6 @@ class Matrix {
         }
         return data[index(row, col)];
     }
-
-    static DimensionPair dimensions(NestedList rows) {
-        if (rows.size() == 0) {
-            throw std::invalid_argument("empty list");
-        }
-
-        size_t m = rows.begin()[0].size();
-
-        for (Row row : rows) {
-            if (row.size() != m) {
-                throw std::invalid_argument("inconsistent column size");
-            }
-        }
-
-        return std::make_pair(rows.size(), m);
-    };
-
-    static MatrixData flatten(NestedList rows) {
-        MatrixData matrix_data;
-        DimensionPair dimension_pair = dimensions(rows);
-
-        matrix_data.reserve(dimension_pair.first * dimension_pair.second);
-
-        for (Row row : rows) {
-            for (T value : row) {
-                matrix_data.push_back(value);
-            }
-        }
-
-        return matrix_data;
-    };
-
-    static Matrix from_nested_list(NestedList rows) {
-        DimensionPair dimension_pair = dimensions(rows);
-        std::vector<T> flattened_data = flatten(rows);
-
-        return Matrix(dimension_pair.first, dimension_pair.second,
-                      flattened_data);
-    };
 
     bool is_out_of_bounds(size_t row, size_t col) const {
         return ((row >= n) || (col >= m));

@@ -11,7 +11,7 @@ inline Matrix<T> tuple_to_matrix(Tuple<T> tuple) {
 
 template <typename T>
 inline Tuple<T> matrix_to_tuple(Matrix<T> matrix) {
-    if ((matrix.m, matrix.n) != (4, 1)) {
+    if (matrix.n != 4 || matrix.m != 1) {
         throw std::runtime_error(
             "Matrix has invalid dimensions for tuple conversion");
     }
