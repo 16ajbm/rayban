@@ -93,6 +93,36 @@ class Matrix {
         return data[index(row, col)];
     }
 
+    void transpose() {
+        MatrixData transposed_data;
+        transposed_data.reserve(m * n);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                transposed_data.push_back((*this)(j, i));
+            }
+        }
+
+        this->data = transposed_data;
+    }
+
+    static Matrix<T> identity(Dimension n, Dimension m) {
+        if (n != m) {
+            throw std::invalid_argument("identity matrix must be square");
+        }
+
+        MatrixData matrix_data;
+        matrix_data.reserve(n * m);
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                matrix_data.push_back(i == j ? 1 : 0);
+            }
+        }
+
+        return Matrix<T>(n, m, matrix_data);
+    }
+
     bool is_out_of_bounds(size_t row, size_t col) const {
         return ((row >= n) || (col >= m));
     }
@@ -117,4 +147,4 @@ std::ostream& operator<<(std::ostream& os, const Matrix<T>& matrix) {
     return os;
 }
 
-#endif  // TUPLE_H
+#endif  // MATRIX_H
