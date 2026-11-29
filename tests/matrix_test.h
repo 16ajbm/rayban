@@ -117,4 +117,48 @@ BOOST_AUTO_TEST_CASE(TransposeIdentityMatrixCase) {
     BOOST_CHECK_EQUAL(I, Matrix<float>::identity(4, 4));
 }
 
+// BOOST_AUTO_TEST_CASE(Determinant2x2MatrixCase) {
+//     auto A = Matrix<float>({{1.0, 5.0}, {-3.0, 2.0}});
+
+//     BOOST_CHECK_EQUAL(A.determinant(), 17.0);
+// }
+
+BOOST_AUTO_TEST_CASE(Submatrix3x3MatrixCase) {
+    auto A =
+        Matrix<float>({{1.0, 5.0, 0.0}, {-3.0, 2.0, 7.0}, {0.0, 6.0, -3.0}});
+
+    BOOST_CHECK_EQUAL(A.submatrix(0, 2),
+                      Matrix<float>({{-3.0, 2.0}, {0.0, 6.0}}));
+}
+
+BOOST_AUTO_TEST_CASE(Submatrix4x4MatrixCase) {
+    auto A = Matrix<float>({{-6.0, 1.0, 1.0, 6.0},
+                            {-8.0, 5.0, 8.0, 6.0},
+                            {-1.0, 0.0, 8.0, 2.0},
+                            {-7.0, 1.0, -1.0, 1.0}});
+
+    BOOST_CHECK_EQUAL(
+        A.submatrix(2, 1),
+        Matrix<float>({{-6.0, 1.0, 6.0}, {-8.0, 8.0, 6.0}, {-7.0, -1.0, 1.0}}));
+}
+
+BOOST_AUTO_TEST_CASE(Submatrix4x4MatrixCase) {
+    auto A = Matrix<float>({{3.0, 5.0, 0.0},
+                            {2.0, -1.0, -7.0},
+                            {6.0, -1.0, 5.0}});
+
+        auto B = A.submatrix(1, 0);
+
+    BOOST_CHECK_EQUAL(B.determinant(),25.0);
+    BOOST_CHECK_EQUAL(A.minor(1,0),25.0);
+}
+
+// Scenario: Calculating a minor of a 3x3 matrix Given the following 3x3 matrix A:
+// | 3 | 5 | 0 |
+// | 2 | -1 | -7 |
+// | 6 | -1 | 5 |
+// And B ← submatrix(A, 1, 0)
+// Then determinant(B) = 25
+// And minor(A, 1, 0) = 25
+
 BOOST_AUTO_TEST_SUITE_END()

@@ -93,6 +93,31 @@ class Matrix {
         return data[index(row, col)];
     }
 
+    Matrix<T> submatrix(size_t row, size_t col) {
+        // submatrix data
+        MatrixData submatrix_data;
+        size_t sub_n = this->n - 1;
+        size_t sub_m = this->m - 1;
+        submatrix_data.reserve(sub_n * sub_m);
+
+        for (int i = 0; i < this->n; i++) {
+            for (int j = 0; j < this->m; j++) {
+                if (i != row && j != col) {
+                    submatrix_data.push_back((*this)(i, j));
+                }
+            }
+        }
+
+        return Matrix<T>(sub_n, sub_m, submatrix_data);
+    }
+
+    Matrix<T> minor(size_t row, size_t col) {
+
+    }
+
+    // How do I do determinant > n,m=2?
+    T& determinant() {}
+
     void transpose() {
         MatrixData transposed_data;
         transposed_data.reserve(m * n);
