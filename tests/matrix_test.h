@@ -142,23 +142,59 @@ BOOST_AUTO_TEST_CASE(Submatrix4x4MatrixCase) {
         Matrix<float>({{-6.0, 1.0, 6.0}, {-8.0, 8.0, 6.0}, {-7.0, -1.0, 1.0}}));
 }
 
-BOOST_AUTO_TEST_CASE(Submatrix4x4MatrixCase) {
-    auto A = Matrix<float>({{3.0, 5.0, 0.0},
-                            {2.0, -1.0, -7.0},
-                            {6.0, -1.0, 5.0}});
+BOOST_AUTO_TEST_CASE(Minor3x3MatrixCase) {
+    auto A =
+        Matrix<float>({{3.0, 5.0, 0.0}, {2.0, -1.0, -7.0}, {6.0, -1.0, 5.0}});
 
-        auto B = A.submatrix(1, 0);
+    auto B = A.submatrix(1, 0);
 
-    BOOST_CHECK_EQUAL(B.determinant(),25.0);
-    BOOST_CHECK_EQUAL(A.minor(1,0),25.0);
+    BOOST_CHECK_EQUAL(B.determinant(), 25.0);
+    BOOST_CHECK_EQUAL(A.minor(1, 0), 25.0);
 }
 
-// Scenario: Calculating a minor of a 3x3 matrix Given the following 3x3 matrix A:
-// | 3 | 5 | 0 |
-// | 2 | -1 | -7 |
-// | 6 | -1 | 5 |
-// And B ← submatrix(A, 1, 0)
-// Then determinant(B) = 25
-// And minor(A, 1, 0) = 25
+
+BOOST_AUTO_TEST_CASE(Cofactor3x3MatrixCase) {
+    auto A =
+        Matrix<float>({{3.0, 5.0, 0.0}, {2.0, -1.0, -7.0}, {6.0, -1.0, 5.0}});
+
+    BOOST_CHECK_EQUAL(A.minor(0, 0), -12.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 0), -12.0);
+    BOOST_CHECK_EQUAL(A.minor(1, 0), 25.0);
+    BOOST_CHECK_EQUAL(A.cofactor(1, 0), -25.0);
+}
+
+BOOST_AUTO_TEST_CASE(Cofactor3x3MatrixCase) {
+    auto A =
+        Matrix<float>({{1.0, 2.0, 6.0}, {-5.0, 8.0, -4.0}, {2.0, 6.0, 4.0}});
+
+    BOOST_CHECK_EQUAL(A.cofactr(0, 0), 56.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 1), 12.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 2), -46.0);
+    BOOST_CHECK_EQUAL(A.determinant(), -196.0);
+}
+
+BOOST_AUTO_TEST_CASE(Cofactor3x3MatrixCase) {
+    auto A =
+        Matrix<float>({{-2.0, -8.0, 3.0,5.0}, {-3.0, 1.0, 7.0, 3.0}, {-6.0, 7.0, 7.0, -9.0},{-6.0,7.0,7.0,-9.0}});
+
+    BOOST_CHECK_EQUAL(A.cofactr(0, 0), 690.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 1), 447.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 2), 210.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 3), 51.0);
+    BOOST_CHECK_EQUAL(A.determinant(), -4071.0);
+}
+
+
+// Scenario: Calculating the determinant of a 3x3 matrix Given the following 3x3 matrix A:
+// | 1 | 2 | 6 |
+// | -5 | 8 | -4 |
+// | 2 | 6 | 4 |
+// Then cofactor(A, 0, 0) = 56 And cofactor(A, 0, 1) = 12 And cofactor(A, 0, 2) = -46 And determinant(A) = -196
+// Scenario: Calculating the determinant of a 4x4 matrix Given the following 4x4 matrix A: 
+// | -2 | -8 | 3 | 5 |
+// | -3 | 1 | 7 | 3 |
+// | 1 | 2 | -9 | 6 |
+// | -6 | 7 | 7 | -9 |
+// Then cofactor(A, 0, 0) = 690 And cofactor(A, 0, 1) = 447 And cofactor(A, 0, 2) = 210 And cofactor(A, 0, 3) = 51 And determinant(A) = -4071
 
 BOOST_AUTO_TEST_SUITE_END()

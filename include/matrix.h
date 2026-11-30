@@ -111,12 +111,19 @@ class Matrix {
         return Matrix<T>(sub_n, sub_m, submatrix_data);
     }
 
-    Matrix<T> minor(size_t row, size_t col) {
+        // How do I do determinant > n,m=2?
+    T& determinant() {}
 
+    T& minor(size_t row, size_t col) {
+        return submatrix(row, col).determinant();
     }
 
-    // How do I do determinant > n,m=2?
-    T& determinant() {}
+    T& cofactor(size_t row, size_t col) {
+        int negate = (row + col) % 2 == 0 ? 1 : -1\
+        
+        return this.minor(row,col ) * negate;
+    }
+
 
     void transpose() {
         MatrixData transposed_data;
