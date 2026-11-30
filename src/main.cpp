@@ -7,35 +7,36 @@
 #include "tuple.h"
 
 struct Environment {
-    Tuple gravity;
-    Tuple wind;
+    Tuple<float> gravity;
+    Tuple<float> wind;
 };
 
 struct Projectile {
-    Tuple position;
-    Tuple velocity;
+    Tuple<float> position;
+    Tuple<float> velocity;
 };
 
 Projectile tick(const Environment& env, const Projectile& proj) {
-    Tuple position = proj.position + proj.velocity;
-    Tuple velocity = proj.velocity + env.gravity + env.wind;
+    Tuple<float> position = proj.position + proj.velocity;
+    Tuple<float> velocity = proj.velocity + env.gravity + env.wind;
 
     return Projectile{position, velocity};
 };
 
 int main() {
     // Projectile
-    Projectile projectile{Tuple::Point(0.0f, 1.0f, 0.0f),
-                          Tuple::Vector(1.0f, 1.0f, 0.0f).normalize()};
+    Projectile projectile{Tuple<float>::Point(0.0f, 1.0f, 0.0f),
+                          Tuple<float>::Vector(1.0f, 1.0f, 0.0f).normalize()};
 
     // Environment
-    Environment env{Tuple::Vector(0.0f, -0.1f, 0.0f),
-                    Tuple::Vector(0.1f, 0.0f, 0.0f)};
+    Environment env{Tuple<float>::Vector(0.0f, -0.1f, 0.0f),
+                    Tuple<float>::Vector(0.1f, 0.0f, 0.0f)};
 
     // Canvas
     int canvas_height = 250;
     int canvas_width = 250;
-    Canvas canvas(canvas_width, canvas_height, Tuple::Colour(0.0f, 0.0f, 0.0f));
+    Canvas canvas(canvas_width, canvas_height,
+                  Tuple<float>::Colour(0.0f, 0.0f, 0.0f));
 
     // File
     std::ofstream outFile("canvas.ppm");
@@ -58,7 +59,7 @@ int main() {
         if (canvas_x >= 0 && canvas_x < canvas_width && canvas_y >= 0 &&
             canvas_y < canvas_height) {
             canvas.write_pixel(canvas_x, canvas_y,
-                               Tuple::Colour(1.0f, 0.0f, 0.0f));
+                               Tuple<float>::Colour(1.0f, 0.0f, 0.0f));
         }
     }
 
