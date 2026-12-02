@@ -5,8 +5,6 @@ set(TEST_EXECUTABLE rayban_tests)
 
 add_executable(${TEST_EXECUTABLE} tests.cpp)
 
-target_link_libraries(${TEST_EXECUTABLE} ${Boost_LIBRARIES})
-
 target_include_directories(${TEST_EXECUTABLE} PRIVATE
     ${Boost_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/include

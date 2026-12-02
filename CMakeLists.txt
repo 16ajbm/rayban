@@ -14,9 +14,6 @@ target_include_directories(${PROJECT_NAME} PRIVATE include)
 
 enable_testing()
 
-set(Boost_USE_STATIC_LIBS ON)
-set(Boost_USE_MULTITHREADED ON)
-set(Boost_USE_STATIC_RUNTIME OFF)
-find_package(Boost 1.55 REQUIRED COMPONENTS unit_test_framework)
+find_package(Boost 1.55 REQUIRED)
 
 add_subdirectory(tests)

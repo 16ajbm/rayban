@@ -1,6 +1,9 @@
 # Makefile for Rayban Ray Tracer
 
+-include Makefile.local
+
 # Variables
+CMAKE_PRESET ?= dev
 BUILD_DIR = build
 CMAKE_BUILD_TYPE ?= Release
 PROJECT_NAME = rayban
@@ -9,12 +12,13 @@ TEST_EXECUTABLE = rayban_tests
 CLANG_TIDY ?= clang-tidy
 ANALYSIS_BUILD_DIR = build-analysis
 
+.PHONY: all help configure build test run clean rebuild debug format check-includes
+
 # Default target
-.PHONY: all
+
 all: build
 
 # Help target
-.PHONY: help
 help:
 	@echo "Available targets:"
 	@echo "  build     - Build the main application"
@@ -26,54 +30,39 @@ help:
 	@echo "  format    - Format code with clang-format"
 	@echo "  help      - Show this help message"
 
-# Create build directory and configure with CMake
-$(BUILD_DIR)/Makefile:
-	@cmake -E make_directory $(BUILD_DIR)
-	@cd $(BUILD_DIR) && cmake -DCMAKE_BUILD_TYPE=$(CMAKE_BUILD_TYPE) ..
+configure:
+	@cmake --preset $(CMAKE_PRESET)
 
-# Build the main application
-.PHONY: build
-build: $(BUILD_DIR)/Makefile
-	@echo "Building $(PROJECT_NAME)..."
+build: configure
 	@cmake --build $(BUILD_DIR) --target $(PROJECT_NAME) --config $(CMAKE_BUILD_TYPE)
-	@echo "Build complete! Executable: $(BUILD_DIR)/$(PROJECT_NAME)"
 
-# Build and run tests
-.PHONY: test
-test: $(BUILD_DIR)/Makefile
-	@echo "Building and running tests..."
+test: configure
 	@cmake --build $(BUILD_DIR) --config $(CMAKE_BUILD_TYPE)
 	@cd $(BUILD_DIR) && ctest --output-on-failure -C $(CMAKE_BUILD_TYPE)
 
 # Build and run the main application
-.PHONY: run
 run: build
 	@echo "Running $(PROJECT_NAME)..."
 	@${RUN_CMD}
 
 # Clean build directory
-.PHONY: clean
 clean:
 	@echo "Cleaning build directory..."
 	@cmake -E remove_directory $(BUILD_DIR)
 
 # Rebuild (clean + build)
-.PHONY: rebuild
 rebuild: clean build
 
 # Debug build
-.PHONY: debug
 debug:
 	@$(MAKE) build CMAKE_BUILD_TYPE=Debug
 
 # Format code with clang-format
-.PHONY: format
 format fmt:
 	$(call require,clang-format)
 	$(FORMAT_CMD)
 
 # Check includes with clang-tidy (uses matching LLVM toolchain)
-.PHONY: check-includes
 check-includes:
 	$(call require,$(CLANG_TIDY))
 	@cmake -E make_directory $(ANALYSIS_BUILD_DIR)
