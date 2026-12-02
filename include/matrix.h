@@ -111,19 +111,34 @@ class Matrix {
         return Matrix<T>(sub_n, sub_m, submatrix_data);
     }
 
-        // How do I do determinant > n,m=2?
-    T& determinant() {}
+    T determinant() {
+        T determinant = T{};
 
-    T& minor(size_t row, size_t col) {
+        if ((*this).size() == 2) {
+            determinant =
+                (*this)(0, 0) * (*this)(1, 1) - (*this)(0, 1) * (*this)(1, 0);
+        } else {
+            for (int col = 0; col < (*this).size(); col++) {
+                determinant += (*this)(0, col) * (*this).cofactor(0, col);
+            }
+        }
+        return determinant;
+    }
+
+    size_t size() {
+        // Assuming matrices are square
+        return (*this).n;
+    }
+
+    T minor(size_t row, size_t col) {
         return submatrix(row, col).determinant();
     }
 
-    T& cofactor(size_t row, size_t col) {
-        int negate = (row + col) % 2 == 0 ? 1 : -1\
-        
-        return this.minor(row,col ) * negate;
-    }
+    T cofactor(size_t row, size_t col) {
+        int negate = (row + col) % 2 == 0 ? 1 : -1;
 
+        return (*this).minor(row, col) * negate;
+    }
 
     void transpose() {
         MatrixData transposed_data;
