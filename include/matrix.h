@@ -125,6 +125,16 @@ class Matrix {
         return determinant;
     }
 
+    bool is_invertible() { return (*this).determinant() != 0; }
+
+    Matrix<T> inverse() {
+        if (!(*this).is_invertible()) {
+            throw std::invalid_argument("matrix is not invertible");
+        }
+
+        
+    }
+
     size_t size() {
         // Assuming matrices are square
         return (*this).n;

@@ -178,13 +178,52 @@ BOOST_AUTO_TEST_CASE(Determinant4x4MatrixCase) {
                             {1.0, 2.0, -9.0, 6.0},
                             {-6.0, 7.0, 7.0, -9.0}});
 
-        auto actual = A.cofactor(0, 0);
-
-    BOOST_CHECK_EQUAL(actual, 690.0);
+    BOOST_CHECK_EQUAL(A.cofactor(0, 0), 690.0);
     BOOST_CHECK_EQUAL(A.cofactor(0, 1), 447.0);
     BOOST_CHECK_EQUAL(A.cofactor(0, 2), 210.0);
     BOOST_CHECK_EQUAL(A.cofactor(0, 3), 51.0);
     BOOST_CHECK_EQUAL(A.determinant(), -4071.0);
+}
+
+BOOST_AUTO_TEST_CASE(Invertible4x4MatrixCase) {
+    auto A = Matrix<float>({{6.0, 4.0, 4.0, 4.0},
+                            {5.0, 5.0, 7.0, 6.0},
+                            {4.0, -9.0, 3.0, -7.0},
+                            {9.0, 1.0, 7.0, -6.0}});
+
+    BOOST_CHECK_EQUAL(A.determinant(), -2120.0);
+    BOOST_CHECK(A.is_invertible());
+}
+
+BOOST_AUTO_TEST_CASE(NonInvertible4x4MatrixCase) {
+    auto A = Matrix<float>({{4.0, 2.0, -2.0, -3.0},
+                            {9.0, 6.0, 2.0, 6.0},
+                            {0.0, -5.0, 1.0, -5.0},
+                            {0.0, 0.0, 0.0, 0.0}});
+
+    BOOST_CHECK_EQUAL(A.determinant(), 0.0);
+    BOOST_CHECK(!A.is_invertible());
+}
+
+BOOST_AUTO_TEST_CASE(Inverse4x4MatrixCase) {
+    auto A = Matrix<float>({{-5.0, 2.0, 6.0, -8.0},
+                            {1.0, -5.0, 1.0, 8.0},
+                            {7.0, 7.0, -6.0, -7.0},
+                            {1.0, -3.0, 7.0, 4.0}});
+
+    auto B = A.inverse();
+
+    BOOST_CHECK_EQUAL(A.determinant(), 532.0);
+    BOOST_CHECK_EQUAL(A.cofactor(2, 3), -160.0);
+    BOOST_CHECK(A.is_invertible());
+    BOOST_CHECK_EQUAL(B(3, 2), -160.0 / 532.0);
+    BOOST_CHECK_EQUAL(A.cofactor(3, 2), 105.0);
+    BOOST_CHECK_EQUAL(B(2, 3), 105.0 / 532.0);
+    BOOST_CHECK_EQUAL(B,
+                      Matrix<float>({{0.21805, 0.45113, 0.24060, -0.04511},
+                                     {-0.80827, -1.45677, -0.44361, 0.52068},
+                                     {-0.07895, -0.22368, -0.05263, 0.19737},
+                                     {-0.52256, -0.81391, -0.30075, 0.30639}}));
 }
 
 BOOST_AUTO_TEST_SUITE_END()
