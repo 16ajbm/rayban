@@ -50,8 +50,6 @@ class Matrix {
     bool operator!=(const Matrix& rhs) const { return !(*this == rhs); }
 
     Matrix<T> operator*(const Matrix& rhs) const {
-        using MatrixDataType = T;
-
         const Matrix<T>& lhs = *this;
 
         if (lhs.m != rhs.n) {
@@ -66,7 +64,7 @@ class Matrix {
 
         for (Dimension i = 0; i < n; i++) {
             for (Dimension j = 0; j < m; j++) {
-                MatrixDataType element_product_sum = lhs(i, 0) * rhs(0, j);
+                T element_product_sum = lhs(i, 0) * rhs(0, j);
 
                 for (Dimension k = 1; k < lhs.m; k++) {
                     element_product_sum += lhs(i, k) * rhs(k, j);
@@ -91,6 +89,22 @@ class Matrix {
             throw std::invalid_argument("index out of range");
         }
         return data[index(row, col)];
+    }
+
+    Matrix<T> operator*(T const k) {
+        const Matrix<T>& M = *this;
+        const size_t n = M.n;
+        const size_t m = M.m;
+
+        MatrixData matrix_data(n * m);
+
+        for (size_t i = 0; i < n; i++) {
+            for (size_t j = 0; j < m; j++) {
+                matrix_data[i * m + j] = k * M(i, j);
+            }
+        }
+
+        return Matrix(n, m, matrix_data);
     }
 
     Matrix<T> submatrix(size_t row, size_t col) {
@@ -132,7 +146,23 @@ class Matrix {
             throw std::invalid_argument("matrix is not invertible");
         }
 
-        
+        T determinant = (*this).determinant();
+
+        MatrixData cf_matrix_data(n * m);
+        size_t n = (*this).n;
+        size_t m = (*this).m;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                cf_matrix_data.push_back((*this).cofactor(i, j));
+            }
+        }
+
+        Matrix<T> cf_matrix = Matrix<T>(n, m, cf_matrix_data);
+
+        cf_matrix.transpose();
+
+        return cf_matrix * (1 / determinant);
     }
 
     size_t size() {

@@ -37,7 +37,7 @@ build: configure
 	@cmake --build $(BUILD_DIR) --target $(PROJECT_NAME) --config $(CMAKE_BUILD_TYPE)
 
 test: configure
-	@cmake --build $(BUILD_DIR) --config $(CMAKE_BUILD_TYPE)
+	@cmake --build $(BUILD_DIR) --target $(TEST_EXECUTABLE) --config $(CMAKE_BUILD_TYPE)
 	@cd $(BUILD_DIR) && ctest --output-on-failure -C $(CMAKE_BUILD_TYPE)
 
 # Build and run the main application
