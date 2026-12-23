@@ -5,33 +5,33 @@
 
 #include "helpers.h"
 
+template <typename T = float>
+
 class Tuple {
    public:
     // Union to allow aliases for the same memory location
     union {
         struct {
-            float x, y, z, w;
+            T x, y, z, w;
         };
         struct {
-            float red, green, blue;
+            T red, green, blue;
         };
         struct {
-            float r, g, b;
+            T r, g, b;
         };
     };
 
-    Tuple(float x, float y, float z, float w) : x(x), y(y), z(z), w(w) {}
+    Tuple(T x, T y, T z, T w) : x(x), y(y), z(z), w(w) {}
 
-    static Tuple Point(float x, float y, float z) {
-        return Tuple(x, y, z, 1.0f);
-    }
+    static Tuple Point(T x, T y, T z) { return Tuple(x, y, z, T{1}); }
 
     static Tuple Vector(float x, float y, float z) {
-        return Tuple(x, y, z, 0.0f);
+        return Tuple(x, y, z, T{0});
     }
 
     static Tuple Colour(float red, float green, float blue) {
-        return Tuple(red, green, blue, 0.0f);
+        return Tuple(red, green, blue, T{0});
     }
 
     float magnitude() const { return std::sqrt(x * x + y * y + z * z + w * w); }

@@ -11,6 +11,8 @@
 
 const int LINE_LENGTH_LIMIT = 70;
 
+template <typename T = float>
+
 class Canvas {
    public:
     union {
@@ -22,25 +24,25 @@ class Canvas {
         };
     };
 
-    std::vector<Tuple> pixels;
+    std::vector<Tuple<T>> pixels;
 
     Canvas(int width, int height) : width(width), height(height) {
-        pixels.resize(width * height, Tuple::Colour(0.0f, 0.0f, 0.0f));
+        pixels.resize(width * height, Tuple<T>::Colour(T{0}, T{0}, T{0}));
     }
 
-    Canvas(int width, int height, const Tuple& default_colour)
+    Canvas(int width, int height, const Tuple<T>& default_colour)
         : width(width), height(height) {
         pixels.resize(width * height, default_colour);
     }
 
-    void write_pixel(int x, int y, const Tuple& colour) {
+    void write_pixel(int x, int y, const Tuple<T>& colour) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw std::out_of_range("Pixel is out of bounds");
         }
         pixels[y * width + x] = colour;
     }
 
-    const Tuple& pixel_at(int x, int y) const {
+    const Tuple<T>& pixel_at(int x, int y) const {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw std::out_of_range("Pixel is out of bounds");
         }
@@ -57,7 +59,7 @@ class Canvas {
         std::string line;
 
         for (size_t pixel_idx = 0; pixel_idx < pixels.size(); ++pixel_idx) {
-            const Tuple& pixel = pixels[pixel_idx];
+            const Tuple<T>& pixel = pixels[pixel_idx];
 
             int r = clamp(static_cast<int>(std::round(pixel.r * max)), 0, max);
             int g = clamp(static_cast<int>(std::round(pixel.g * max)), 0, max);

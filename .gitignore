@@ -1,3 +1,7 @@
+# User presets
+CMakeUserPresets.json
+*.local
+
 # Build directories
 build/
 */build/
